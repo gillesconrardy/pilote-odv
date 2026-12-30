@@ -1,0 +1,36 @@
+# onglet Debug (v2.05)
+Debug	Debug
+Test du calibrage	Calibration test
+Envoie au véhicule choisi un petit programme de test (à la place de son programme normal). Pose d'abord le véhicule au milieu du plateau. Les flèches le déplacent d'un nombre de pas ; « Calage » le fait avancer avec la même force limitée que le calibrage jusqu'à ce qu'il bloque, et affiche la distance parcourue : si elle est proche de 0, quelque chose le freine dès le départ. Après les tests, refais la Mise en place (Setup) pour lui renvoyer son programme normal.	Sends a small test program to the chosen vehicle (instead of its normal program). First put the vehicle in the middle of the board. The arrows move it by a number of steps; "Homing" drives it with the same limited force as the calibration until it stalls, and shows the distance travelled: if it is close to 0, something is holding it back from the start. After the tests, run the Setup again to send it its normal program.
+Connecter et envoyer le programme de test	Connect and send the test program
+Pose le véhicule au milieu du plateau, puis connecte-le.	Put the vehicle in the middle of the board, then connect it.
+Déplacer	Move
+Pas par appui	Steps per press
+Vers la clôture du haut	Towards the top fence
+Vers la gauche	To the left
+Vers la clôture de droite	Towards the right fence
+Vers le bas	Down
+Arrêter	Stop
+▲ = vers la clôture du haut (moteur port A), ▶ = vers la clôture de droite (moteur port C), comme le plateau de l'appli.	▲ = towards the top fence (motor port A), ▶ = towards the right fence (motor port C), as on the app's board.
+Calage contre les clôtures	Homing against the fences
+Calage vers le haut	Homing upwards
+Calage vers la droite	Homing to the right
+Calibrage complet	Full calibration
+Messages du hub	Hub messages
+Effacer	Clear
+Préparation du programme de test…	Preparing the test program…
+Programme de test en marche sur « {0} » (LED du hub en magenta)	Test program running on “{0}” (hub LED in magenta)
+Aucun moteur trouvé sur le port C (gauche-droite)	No motor found on port C (left-right)
+Aucun moteur trouvé sur le port A (haut-bas)	No motor found on port A (up-down)
+{0} pas parcourus ({1} cm) en {2} s	{0} steps travelled ({1} cm) in {2} s
+Il s'est arrêté presque tout de suite : il croit toucher la clôture alors qu'il est bloqué ou freiné (roue, galet, pièce qui frotte, batterie faible).	It stopped almost at once: it thinks it touched the fence while it is actually blocked or braked (wheel, roller, rubbing part, low battery).
+Distance négative : il est parti dans l'autre sens (moteur monté à l'envers ?).	Negative distance: it went the other way (motor mounted backwards?).
+Vérifie qu'il est bien arrivé contre la clôture du haut.	Check that it really reached the top fence.
+Vérifie qu'il est bien arrivé contre la clôture de droite.	Check that it really reached the right fence.
+Le programme de test ne répond pas.	The test program does not answer.
+Aucun hub choisi	No hub chosen
+Déconnecté	Disconnected
+Déconnecté. Refais la Mise en place pour lui renvoyer son programme normal.	Disconnected. Run the Setup again to send it its normal program.
+Déconnecte d'abord le véhicule {0}	Disconnect vehicle {0} first
+Programme de test (onglet Debug) : refais la Mise en place ensuite	Test program (Debug tab): run the Setup again afterwards
+Le Bluetooth web n'est pas disponible dans ce navigateur. Ouvre cette page dans Chrome sur Android (ou Chrome / Edge sur PC), à une adresse en https, pour piloter les véhicules. Ici, tu peux quand même préparer le programme et créer des chorégraphies.	Web Bluetooth is not available in this browser. Open this page in Chrome on Android (or Chrome / Edge on PC), at an https address, to drive the vehicles. Here you can still prepare the program and create choreographies.

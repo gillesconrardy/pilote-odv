@@ -82,6 +82,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .veh .hd{display:flex;align-items:center;gap:8px}
 .veh.open .vset{flex-direction:column;gap:4px;padding:8px;border:1px dashed var(--accent);border-radius:5px}
 .veh .vset{display:none}
+.dbv{gap:6px}.dbv button{flex:1;height:44px;border-radius:5px;border:1px solid #3a3d40;background:#1f2124;color:#edeae4;font:700 18px Tomorrow,"Space Mono",monospace}
+.dbv button.on{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.dbpad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}.dbpad .btn{height:64px;font-size:22px;padding:0}
+.dbres{margin-top:10px;display:grid;gap:6px}.dbres>div{padding:8px;border:1px solid #3a3d40;border-radius:5px;font-size:14px}.dbres>div>div{margin-top:3px}
+.dbres .ok{border-color:#3d7a3a}.dbres .bad{border-color:var(--red)}
+.dblog{max-height:220px;overflow:auto;background:#0e0f10;border:1px solid #2a2d30;border-radius:5px;padding:8px;font:12px "Space Mono",monospace;color:#c9c5bd;white-space:pre-wrap;margin:8px 0 0}
+#dbPad,#dbCal{opacity:.45;pointer-events:none}#debug.live #dbPad,#debug.live #dbCal{opacity:1;pointer-events:auto}
 .veh.open .vset{display:flex}
 .veh .vset input{margin:0}
 .veh .hd b{font-size:15px;line-height:1.15}
@@ -371,7 +378,7 @@ pre.code{background:var(--panel);font-family:var(--mono)}
 
 h1.brand{font:400 24px "Russo One",var(--sans);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 h1.brand span{color:var(--accent)}
-nav.tabbar{position:sticky;top:0;z-index:15;margin:0 -2px 14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+nav.tabbar{position:sticky;top:0;z-index:15;margin:0 -2px 14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;
   background:var(--bg);border:0;border-radius:0;padding:6px 2px 8px;box-shadow:0 10px 12px -8px rgba(0,0,0,.6)}
 nav.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;background:#24262a;border:0;border-bottom:4px solid var(--accent);border-radius:7px;
   padding:7px 0 5px;color:var(--muted);font:500 10.5px var(--sans);letter-spacing:0;white-space:nowrap;box-shadow:none}
@@ -561,6 +568,7 @@ body.focus #dsBar .dsh b{font-size:17px}
     <button data-tab="tele"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 14v6.5M10.2 11.2 4 9.5M13.8 11.2 20 9.5"/></svg><span>Pilotage</span></button>
     <button data-tab="envoi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><span>Véhicules</span></button>
     <button data-tab="stats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span>Stats</span></button>
+    <button data-tab="debug"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="13" rx="4"/><path d="M12 10v5M8 11H4M16 11h4M8 15l-3 2M16 15l3 2M9 6 7 3M15 6l2-3"/></svg><span>Debug</span></button>
   </nav>
 
   <!-- ======================= 0. MISE EN PLACE (toujours avec calibrage) ======================= -->
@@ -678,6 +686,34 @@ body.focus #dsBar .dsh b{font-size:17px}
     </div>
     <button class="btn" id="goUpd" style="width:100%;margin-top:12px">Changer de chorégraphies…</button>
     <button class="btn" id="discAll2" style="width:100%;margin:8px 0 12px">Tout déconnecter</button>
+  </section>
+
+  <!-- ======================= 6. DEBUG (v2.05) ======================= -->
+  <section id="debug">
+    <div class="card">
+      <h2>Test du calibrage <button type="button" class="tip" data-tip="Envoie au véhicule choisi un petit programme de test (à la place de son programme normal). Pose d'abord le véhicule au milieu du plateau. Les flèches le déplacent d'un nombre de pas ; « Calage » le fait avancer avec la même force limitée que le calibrage jusqu'à ce qu'il bloque, et affiche la distance parcourue : si elle est proche de 0, quelque chose le freine dès le départ. Après les tests, refais la Mise en place (Setup) pour lui renvoyer son programme normal.">i</button></h2>
+      <div class="row dbv" id="dbVeh"><button data-v="1">01</button><button data-v="2">02</button><button data-v="3" class="on">03</button><button data-v="4">04</button></div>
+      <button class="btn primary" id="dbGo" style="width:100%;margin-top:10px">Connecter et envoyer le programme de test</button>
+      <div class="sub" id="dbSt" style="margin-top:8px">Pose le véhicule au milieu du plateau, puis connecte-le.</div>
+    </div>
+    <div class="card" id="dbPad">
+      <h2>Déplacer</h2>
+      <div class="row" style="gap:8px;align-items:center;margin-bottom:10px"><span class="sub">Pas par appui</span><div class="pchips" id="dbStep"><button data-s="1">1</button><button data-s="3" class="on">3</button><button data-s="10">10</button></div></div>
+      <div class="dbpad"><span></span><button class="btn" data-m="Y-" aria-label="Vers la clôture du haut">▲</button><span></span>
+        <button class="btn" data-m="X+" aria-label="Vers la gauche">◀</button><button class="btn" id="dbStop" aria-label="Arrêter">■</button><button class="btn" data-m="X-" aria-label="Vers la clôture de droite">▶</button>
+        <span></span><button class="btn" data-m="Y+" aria-label="Vers le bas">▼</button><span></span></div>
+      <div class="sub" style="margin-top:8px">▲ = vers la clôture du haut (moteur port A), ▶ = vers la clôture de droite (moteur port C), comme le plateau de l'appli.</div>
+    </div>
+    <div class="card" id="dbCal">
+      <h2>Calage contre les clôtures</h2>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="dbSY">▲ Calage vers le haut</button><button class="btn" id="dbSX">▶ Calage vers la droite</button><button class="btn primary" id="dbAll">Calibrage complet</button></div>
+      <div class="dbres" id="dbRes"></div>
+    </div>
+    <div class="card">
+      <div class="shead"><h2>Messages du hub</h2><button class="btn" id="dbClr">Effacer</button></div>
+      <pre class="dblog" id="dbLog" data-noi18n></pre>
+      <button class="btn" id="dbOff" style="width:100%;margin-top:8px">Déconnecter</button>
+    </div>
   </section>
 
   <!-- ======================= 5. STATISTIQUES ======================= -->
@@ -3311,6 +3347,138 @@ function tabsArrive() {
   sp.onclick = end; setTimeout(end, 5000);
 })();
 loadItems(); refresh(); showManSpeed(); gameUI(); suRender();
+// ====================================================================== 6. Debug (v2.05) : test du calibrage
+const DBG_PY = `from pybricks.hubs import TechnicHub
+from pybricks.pupdevices import Motor
+from pybricks.parameters import Port, Color
+from pybricks.tools import wait, StopWatch
+from usys import stdin
+from uselect import poll
+hub = TechnicHub()
+hub.light.on(Color.MAGENTA)
+G = 80
+M = {}
+for k, p in (('X', Port.C), ('Y', Port.A)):
+    try:
+        M[k] = Motor(p)
+        print('MOT', k, 1)
+    except Exception as e:
+        print('MOT', k, 0)
+print('BAT', hub.battery.voltage())
+def ang():
+    print('ANG', M['X'].angle() if 'X' in M else 0, M['Y'].angle() if 'Y' in M else 0)
+def stall(k, d):
+    m = M[k]
+    a = m.angle()
+    sw = StopWatch()
+    m.run_until_stalled(-200, duty_limit=d)
+    print('ST', k, a - m.angle(), sw.time(), d, hub.battery.voltage())
+    wait(200)
+    m.run_angle(1400, 110)
+def cmd(c):
+    try:
+        if c[0] == 'm':
+            k = c[1]
+            M[k].run_angle(400, int(c[2:]) * G)
+            ang()
+        elif c[0] == 's':
+            stall(c[1], int(c[2:]) if len(c) > 2 else 35)
+            ang()
+        elif c[0] == 'c':
+            stall('Y', 35)
+            stall('X', 35)
+            ang()
+        elif c[0] == 'x':
+            for m in M.values():
+                m.stop()
+            ang()
+        elif c[0] == 'a':
+            ang()
+            print('BAT', hub.battery.voltage())
+        print('OK', c)
+    except Exception as e:
+        print('ERR', c, e)
+kb = poll()
+kb.register(stdin)
+ang()
+print('READY')
+line = ''
+while True:
+    if kb.poll(0):
+        ch = stdin.read(1)
+        if ch == '\\n':
+            if line:
+                cmd(line)
+            line = ''
+        else:
+            line += ch
+    wait(5)
+`;
+const DBG = { v: 3, hub: null, busy: false, step: 3 };
+function dbLog(t) { const el = $('dbLog'); el.textContent += t + '\n'; el.scrollTop = el.scrollHeight; }
+function dbRes(cls, ...lines) {
+  // un résultat = plusieurs lignes de texte simple (chacune traduite à part)
+  const d = document.createElement('div'); d.className = cls || '';
+  lines.filter(Boolean).forEach((t, k) => { const e = document.createElement(k ? 'div' : 'b'); e.textContent = t; if (k) e.className = 'sub'; d.appendChild(e); });
+  $('dbRes').prepend(d);
+}
+function dbSt(t, cls) { const el = $('dbSt'); el.textContent = t; el.className = 'sub ' + (cls || ''); }
+function dbUI() { $('debug').classList.toggle('live', !!(DBG.hub && DBG.hub.connected && DBG.ready)); $('dbGo').disabled = DBG.busy;
+  document.querySelectorAll('#dbVeh button').forEach(b => b.classList.toggle('on', +b.dataset.v === DBG.v)); }
+function dbLine(line) {
+  dbLog(line); const q = line.split(/\s+/);
+  if (q[0] === 'READY') { DBG.ready = true; dbUI(); dbSt(`✓ Programme de test en marche sur « ${DBG.hub.name} » (LED du hub en magenta)`, 'ok'); }
+  else if (q[0] === 'BAT') { setBat(DBG.v, +q[1]); }
+  else if (q[0] === 'MOT' && q[2] === '0') dbRes('bad', q[1] === 'X' ? '⚠ Aucun moteur trouvé sur le port C (gauche-droite)' : '⚠ Aucun moteur trouvé sur le port A (haut-bas)');
+  else if (q[0] === 'ST') {
+    const pas = (+q[2]) / 80, ms = +q[3], up = q[1] === 'Y';
+    const back = pas < -0.5, near = !back && pas < 0.5;
+    const f = x => x.toFixed(1).replace('.', ',');
+    dbRes(near || back ? 'bad' : 'ok', up ? '▲ Calage vers le haut' : '▶ Calage vers la droite',
+      `${f(pas)} pas parcourus (${f(pas * 1.225)} cm) en ${f(ms / 1000)} s`,
+      back ? "Distance négative : il est parti dans l'autre sens (moteur monté à l'envers ?)."
+        : near ? "Il s'est arrêté presque tout de suite : il croit toucher la clôture alors qu'il est bloqué ou freiné (roue, galet, pièce qui frotte, batterie faible)."
+        : up ? "Vérifie qu'il est bien arrivé contre la clôture du haut." : "Vérifie qu'il est bien arrivé contre la clôture de droite.");
+  }
+  else if (q[0] === 'ERR') dbRes('bad', '⚠ ' + line);
+}
+async function dbSend(c) { if (!DBG.hub || !DBG.hub.connected) return; try { await DBG.hub.stdin(c); } catch (e) { dbLog('⚠ ' + e.message); } }
+$('dbVeh').onclick = e => { const b = e.target.closest('button'); if (!b || DBG.busy) return; if (DBG.hub && DBG.hub.connected && +b.dataset.v !== DBG.v) { toast('Déconnecte d\'abord le véhicule ' + DBG.v); return; } DBG.v = +b.dataset.v; dbUI(); };
+$('dbStep').onclick = e => { const b = e.target.closest('button'); if (!b) return; DBG.step = +b.dataset.s; $('dbStep').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+$('dbPad').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = b.dataset.m; dbSend('m' + m[0] + (m[1] === '-' ? -DBG.step : DBG.step)); });
+$('dbStop').onclick = () => dbSend('x');
+$('dbSY').onclick = () => dbSend('sY35');
+$('dbSX').onclick = () => dbSend('sX35');
+$('dbAll').onclick = () => dbSend('c');
+$('dbClr').onclick = () => { $('dbLog').textContent = ''; $('dbRes').innerHTML = ''; };
+$('dbGo').onclick = async () => {
+  if (!navigator.bluetooth) { toast('Bluetooth web indisponible dans ce navigateur'); return; }
+  const v = DBG.v; DBG.busy = true; DBG.ready = false; dbUI();
+  try {
+    dbSt('Préparation du programme de test…');
+    const m = await loadCompiler();
+    const r = await m.compile('debug.py', DBG_PY, undefined, MPY_WASM);
+    if (!r || r.status !== 0 || !r.mpy) throw new Error('Erreur de compilation : ' + ((r && r.err) || []).join(' '));
+    const prog = ODVGEN.multiMpy(r.mpy);
+    dbSt('Choisis le hub du véhicule ' + v + '…');
+    const h = await getHub(v); DBG.hub = h;
+    if (v === 4) { R.hub = null; R.st = null; updateRemote(); }
+    h.autoReconnect = false; h.onLine = dbLine; h.onDisc = () => { DBG.ready = false; dbUI(); dbSt('○ Déconnecté'); };
+    dbSt('Arrêt du programme en cours…'); await h.stop();
+    dbSt('Envoi…'); await h.upload(prog, f => dbSt('Envoi ' + Math.round(f * 100) + ' %'));
+    dbLog('--- véhicule ' + v + ' (' + h.name + ')');
+    await h.start();
+    setSt(v, '🔧 Programme de test (onglet Debug) : refais la Mise en place ensuite', 'warn');
+    for (let k = 0; k < 40 && !DBG.ready; k++) await sleep(100);
+    if (!DBG.ready) dbSt('Le programme de test ne répond pas.', 'warn');
+  } catch (e) {
+    const msg = e && e.name === 'NotFoundError' ? 'Aucun hub choisi' : (e && e.message) || String(e);
+    dbSt('⚠ ' + msg, 'bad');
+  } finally { DBG.busy = false; dbUI(); }
+};
+$('dbOff').onclick = async () => { const v = DBG.v; if (V[v].hub) { await disconnectOne(v); } DBG.hub = null; DBG.ready = false; dbUI(); dbSt('○ Déconnecté. Refais la Mise en place pour lui renvoyer son programme normal.'); };
+dbUI();
+
 { let t = 'setup'; try { t = localStorage.getItem('odv.tab') || 'setup'; } catch (e) {} showTab($(t) && document.querySelector(`nav button[data-tab="${t}"]`) ? t : 'setup'); }
 </script>
 </body>

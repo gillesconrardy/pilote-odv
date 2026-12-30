@@ -263,6 +263,15 @@ Moteurs : X port C, Y port A. Recalage (homing) contre la clôture : un véhicul
    Test : `t_watch.py` (`WATCH.h`). À vérifier sur le vrai téléphone + montre de Gilles. Étape suivante possible : appli
    Connect IQ + relais Internet (ntfy) pour plus de commandes.
 
+## Onglet Debug (v2.05, demande de Gilles : le V3 « part du mauvais côté » au calibrage)
+- 6ᵉ onglet `#debug` (barre d'onglets en 6 colonnes). Choix du véhicule (`#dbVeh`), « Connecter et envoyer le programme de test » : `DBG_PY`
+  (petit programme Pybricks séparé, compilé à la volée, LED magenta) remplace le programme du hub ; ensuite il faut refaire la Mise en place.
+- Commandes stdin du programme de test : `mY±n` / `mX±n` déplacer de n pas (▲ = Y−, ▶ = X−, comme le plateau de l'appli), `sY35` / `sX35`
+  calage comme `homing` (run_until_stalled −200, duty 35) puis recul 110°, `c` calibrage complet, `x` arrêt, `a` angles. Le hub imprime
+  `MOT X|Y 0|1` (moteur trouvé sur port C / A), `BAT`, `ANG x y`, `ST <axe> <degrés parcourus> <ms> <duty> <mV>`, `OK`, `ERR`, `READY`.
+- L'appli affiche chaque calage : pas et cm parcourus ; < 0,5 pas = « bloqué/freiné dès le départ » ; négatif = parti dans l'autre sens.
+  Journal brut `#dbLog`. Textes traduits dans `src/i18n/f.txt`.
+
 ## Langue FR / EN (v1.95, demande de Gilles : « tout doit être traduit »)
 - Le français reste la langue du code. **Choix FR | EN en haut à droite, à côté de la version** (`#langSw`, aussi dans le simulateur) ;
   localStorage `odv.lang` (partagé appli/simulateur), sinon langue du téléphone (`navigator.language`) ; changer recharge la page
